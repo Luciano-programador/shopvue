@@ -16,6 +16,8 @@ ShopVue demonstrates how I approach product interfaces, client-side state manage
 - Skeleton loading states
 - Cart animations and transitions
 - Mobile-first responsive design
+- Accessible filter controls with clear selected states
+- Recoverable API error state with retry action
 
 ## Tech stack
 
@@ -93,6 +95,13 @@ The application uses Pinia to separate product and cart concerns.
 - Filter by category
 - Search by product name
 - Sort by price, rating, or name
+
+## Accessibility and resilience
+
+- Category filters expose their selected state through `aria-pressed`.
+- The sort control has an accessible label for keyboard and assistive technology users.
+- API failures are announced as an alert and provide a retry action while local fallback data remains available.
+- Product images use descriptive alternative text and lazy loading.
 
 ## Design decisions
 
