@@ -1,115 +1,115 @@
-# 🛒 ShopVue — Modern Ecommerce Frontend
+# ShopVue
 
-Portfolio-ready ecommerce frontend built with **Vue 3**, **Pinia**, and **Vite**.
+A portfolio-ready e-commerce frontend built with Vue 3, Pinia, and Vite.
 
-![ShopVue](https://img.shields.io/badge/Vue-3.x-42b883?logo=vue.js) ![Pinia](https://img.shields.io/badge/Pinia-2.x-ffd859?logo=pinia) ![Vite](https://img.shields.io/badge/Vite-5.x-646cff?logo=vite)
+ShopVue demonstrates how I approach product interfaces, client-side state management, responsive layouts, reusable components, and user feedback in a modern frontend application.
 
----
+## Highlights
 
-## ✨ Features
+- Product catalog with API data and fallback mock data
+- Category filtering, search, and sorting
+- Responsive product grid
+- Persistent shopping cart with localStorage
+- Quantity management and live totals
+- Checkout simulation with order confirmation
+- Toast notifications
+- Skeleton loading states
+- Cart animations and transitions
+- Mobile-first responsive design
 
-- **Product Catalog** — Grid of products fetched from [Fake Store API](https://fakestoreapi.com) with fallback mock data
-- **Real-time Cart** — Add, remove, increase/decrease quantities with live total
-- **Persistent Cart** — Cart saved to `localStorage` across page reloads
-- **Filters & Search** — Filter by category, search by name, sort by price/rating/name
-- **Animations** — Fly particle on add, cart badge bounce, sidebar slide-in, list transitions
-- **Checkout Simulation** — Fake checkout flow with order number confirmation
-- **Toast Notifications** — Non-intrusive feedback on add to cart
-- **Skeleton Loading** — Smooth placeholder UI while fetching
-- **Responsive** — Mobile-first design, works on all screen sizes
+## Tech stack
 
----
+- Vue 3
+- Pinia
+- Vite
+- JavaScript
+- CSS
+- Fake Store API
+- localStorage
 
-## 🗂 Project Structure
+## Project structure
 
 ```
-shopvue/
-├── index.html
-├── vite.config.js
-├── package.json
-└── src/
-    ├── main.js
-    ├── App.vue
-    ├── assets/
-    │   └── main.css          # Global styles & design tokens
-    ├── stores/
-    │   ├── cart.js            # Pinia cart store
-    │   └── products.js        # Pinia products store
-    ├── composables/
-    │   └── useToast.js        # Toast notification composable
-    └── components/
-        ├── Navbar.vue         # Top navbar with search & cart icon
-        ├── ProductList.vue    # Grid + filters + sort + skeleton
-        ├── ProductCard.vue    # Individual product card with animation
-        ├── Cart.vue           # Cart sidebar + checkout simulation
-        ├── CartItem.vue       # Individual cart row
-        └── ToastNotification.vue
+src/
+├── assets/
+│   └── main.css
+├── components/
+│   ├── Cart.vue
+│   ├── CartItem.vue
+│   ├── Navbar.vue
+│   ├── ProductCard.vue
+│   ├── ProductList.vue
+│   └── ToastNotification.vue
+├── composables/
+│   └── useToast.js
+├── stores/
+│   ├── cart.js
+│   └── products.js
+├── App.vue
+└── main.js
 ```
 
----
+## Getting started
 
-## 🚀 Getting Started
+### Requirements
+
+- Node.js 18 or later
+- npm
+
+### Installation
 
 ```bash
-# Install dependencies
+git clone https://github.com/Luciano-programador/shopvue.git
+cd shopvue
 npm install
-
-# Run dev server
 npm run dev
+```
 
-# Build for production
+Open the local development URL shown by Vite in your browser.
+
+### Production build
+
+```bash
 npm run build
-
-# Preview production build
 npm run preview
 ```
 
----
+## State management
 
-## 🏪 Pinia Stores
+The application uses Pinia to separate product and cart concerns.
 
-### `useCartStore`
-| Action | Description |
-|--------|-------------|
-| `agregarProducto(product)` | Add product or increase quantity |
-| `eliminarProducto(id)` | Remove product from cart |
-| `aumentarCantidad(id)` | Increase quantity by 1 |
-| `disminuirCantidad(id)` | Decrease quantity (removes at 0) |
-| `vaciarCarrito()` | Clear all items |
-| `openCart / closeCart / toggleCart` | Control sidebar visibility |
+### Cart store
 
-Computed: `totalItems`, `totalPrice`, `isEmpty`
+- Add and remove products
+- Increase and decrease quantities
+- Calculate item count and total price
+- Persist cart data in localStorage
+- Control the cart drawer
 
-### `useProductsStore`
-| Action | Description |
-|--------|-------------|
-| `fetchProducts()` | Fetch from API (with mock fallback) |
-| `setCategory(cat)` | Filter by category |
-| `setSortOrder(order)` | Sort products |
-| `setSearch(query)` | Filter by search query |
+### Products store
 
-Computed: `filteredProducts`, `categories`
+- Fetch products from the API
+- Fall back to local mock data if the request fails
+- Filter by category
+- Search by product name
+- Sort by price, rating, or name
 
----
+## Design decisions
 
-## 🎨 Design System
+- A dark interface with a bright yellow accent creates a strong visual identity.
+- CSS variables centralize the visual system and make future theming easier.
+- Reusable components keep product, cart, and notification behavior separated.
+- Loading and empty states are included to make the interface feel complete.
+- The layout adapts to small screens without sacrificing the shopping flow.
 
-- **Font**: Syne (display) + DM Sans (body)
-- **Theme**: Dark mode with electric yellow (`#e8ff47`) accent
-- **Colors**: CSS variables for easy theming
-- **Grid**: CSS auto-fill with `minmax(240px, 1fr)`
+## What this project demonstrates
 
----
+- Component-based frontend development
+- State management with Pinia
+- API integration with a resilient fallback
+- Responsive UI implementation
+- Persistent client-side data
+- Reusable composables
+- Attention to interaction details and user experience
 
-## 📦 Tech Stack
-
-| Tech | Version | Role |
-|------|---------|------|
-| Vue 3 | ^3.4 | UI framework |
-| Pinia | ^2.1 | State management |
-| Vite | ^5.0 | Dev server & bundler |
-| Fake Store API | — | Product data |
-
----
-
-Built with ❤️ as a portfolio project.
+Built by [Luciano Castellanos](https://github.com/Luciano-programador).
