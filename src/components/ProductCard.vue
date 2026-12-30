@@ -36,14 +36,15 @@
           class="btn btn-primary product-card__add-btn"
           @click="handleAdd"
           :disabled="isAdding"
+          :aria-label="isAdding ? 'Producto agregado' : `Agregar ${product.title} al carrito`"
         >
           <Transition name="btn-icon" mode="out-in">
-            <svg v-if="!isAdding" key="cart" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <svg aria-hidden="true" v-if="!isAdding" key="cart" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
               <line x1="3" y1="6" x2="21" y2="6"/>
               <path d="M16 10a4 4 0 0 1-8 0"/>
             </svg>
-            <svg v-else key="check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <svg aria-hidden="true" v-else key="check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
               <polyline points="20 6 9 17 4 12"/>
             </svg>
           </Transition>
