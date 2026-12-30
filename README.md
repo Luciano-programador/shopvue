@@ -102,6 +102,7 @@ The application uses Pinia to separate product and cart concerns.
 - The sort control has an accessible label for keyboard and assistive technology users.
 - API failures are announced as an alert and provide a retry action while local fallback data remains available.
 - Product images use descriptive alternative text and lazy loading.
+- Cart actions provide product-specific labels for screen reader users.
 
 ## Design decisions
 
